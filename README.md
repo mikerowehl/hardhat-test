@@ -1,57 +1,40 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# hardhat-test
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+This is a version of the `Hardhat Quick Guide: Modifying State Variables` exercise from Alchemy University Ethereum Bootcamp.
+This was the second example with Hardhat from the series, and it also looks like it had gotten a bit stale. Instead of trying
+to use the old versions I updated it a bit to work with the current releases. These are the versions I ended up using:
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
-
-## Project Overview
-
-This example project includes:
-
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
-
-## Usage
-
-### Running Tests
-
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
+```
+$ npm list
+hardhat-test@1.0.0 /home/miker/repos/hardhat-test
+├── @nomicfoundation/hardhat-ethers@4.0.2
+├── @nomicfoundation/hardhat-ignition@3.0.3
+├── @nomicfoundation/hardhat-toolbox-mocha-ethers@3.0.0
+├── @types/chai-as-promised@8.0.2
+├── @types/chai@4.3.20
+├── @types/mocha@10.0.10
+├── @types/node@22.18.10
+├── chai@5.3.3
+├── ethers@6.15.0
+├── forge-std@1.9.4 (git+ssh://git@github.com/foundry-rs/forge-std.git#1eea5bae12ae557d589f9f0f0edae2faa47cb262)
+├── hardhat@3.0.7
+├── mocha@11.7.4
+└── typescript@5.8.3
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+I tried to stick as close as I could to the original version. Here's a rundown of how I made this, which you should be able
+to put side by side with the exercise to see where things are different.
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+* mkdir hardhat-test
+* cd hardhat-test
+* npm init -y
+* npm install --save-dev hardhat # I didn't install any of the other modules manually
+* npx hardhat --init # Need the --init arg, created a Hardhat V3 project, typescript, mocha/ethers
+* I didn't reset the hardhat.config.js, just left it as it was
+* remove the existing contents of the contracts directory and put in the ModifyVariable.sol with no changes
+* remove the existing contents of the test directory and put in the sample-test.ts, comments are inline regarding changes
+* npx hardhat test
 
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+There are a few changes to the test file itself in addition to just changing the exports. This time we do get the ethers
+object out of the Hardhat runtime instead of just setting up an ethers provider of our own, so we can use the in memory 
+development runtime instead of connecting to a real chain.
